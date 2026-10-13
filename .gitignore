@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+fulfillment.db
+.ping_token
+.venv/

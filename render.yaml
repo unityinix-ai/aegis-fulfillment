@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: aegis-fulfillment-relay
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PING_PATH_TOKEN
+        sync: false # unguessable URL token — generate: python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+      - key: AURORA_BASE_URL
+        sync: false # the deployed Aurora license server, e.g. https://aurora-license-server.onrender.com
+      - key: AURORA_ISSUANCE_SECRET
+        sync: false # must match the Aurora server's ISSUANCE_SECRET
+      - key: AURORA_JWT_SECRET
+        sync: false # must match the Aurora server's JWT_SECRET (needed for refund auto-revoke)
+      - key: SMTP_HOST
+        sync: false # unset = log-only mode (keys printed to logs, no email sent)
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false # the address license emails come from
+      - key: EXPECTED_PRICE_CENTS
+        value: "2900"
+      - key: AUTO_REVOKE_ON_REFUND
+        value: "true"
